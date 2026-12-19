@@ -1,0 +1,15 @@
+.gradle/
+build/
+.kotlin/
+*.iml
+.idea/
+.DS_Store
+
+# Local secrets — never commit
+.github_token
+.env
+
+# rsk skill links (generated)
+.claude/
+.opencode/
+.agents/skills/

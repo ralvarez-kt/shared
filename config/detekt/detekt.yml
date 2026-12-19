@@ -1,0 +1,26 @@
+config:
+  validation: true
+
+complexity:
+  LongMethod:
+    allowedLines: 80
+
+naming:
+  FunctionNaming:
+    functionPattern: '[a-z][a-zA-Z0-9]*'
+    ignoreAnnotated:
+      - 'Composable'
+
+style:
+  MagicNumber:
+    ignoreAnnotated:
+      - 'Composable'
+      - 'Preview'
+    ignorePropertyDeclaration: true
+    ignoreNumbers:
+      - '-1'
+      - '0'
+      - '1'
+      - '2'
+  MaxLineLength:
+    maxLineLength: 120
