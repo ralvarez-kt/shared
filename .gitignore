@@ -8,6 +8,10 @@ build/
 # Local secrets — never commit
 .github_token
 .env
+.secrets
+
+# act local CI artifacts
+.artifacts/
 
 # rsk skill links (generated)
 .claude/

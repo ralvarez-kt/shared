@@ -14,10 +14,20 @@ Published to GitHub Packages under the `dev.ralva` group.
 
 ## Develop
 
+`mise install` pins Java 21, Task, Trivy, osv-scanner, act and rsk; `rsk install` links the skills
+tracked in `.rsk/rsk.mod`. Then:
+
 ```sh
-./gradlew check
-./gradlew publishToMavenLocal
+task check         # ktlint, detekt and JVM tests
+task test          # JVM unit tests
+task lint          # ktlint + detekt (task lint:fix formats)
+task publish:local # publish to Maven Local
+task scan          # osv-scanner + Trivy
+task ci:local      # run ci.yml locally via act
 ```
+
+Raw Gradle works too: `./gradlew check`, `./gradlew publishToMavenLocal`. `gradle.lockfile` locks
+the JVM compile/runtime/test classpaths; refresh it with `task deps:lock` when bumping a dependency.
 
 The build currently declares the `jvm` target; Android/desktop/iOS targets are added when a
 consumer needs them.
@@ -29,7 +39,7 @@ Published artifacts are versioned in `gradle/libs.versions.toml` of consumers:
 ```kotlin
 repositories {
     maven {
-        url = uri("https://maven.pkg.github.com/ralvarez-kts/shared")
+        url = uri("https://maven.pkg.github.com/ralvarez-kt/shared")
         credentials {
             username = System.getenv("GITHUB_ACTOR")
             password = System.getenv("GITHUB_TOKEN")
@@ -53,9 +63,15 @@ includeBuild("../../../../libraries/ralvarez-kts/shared")
 
 ## Publishing
 
-Set a PAT with `read:packages` and `write:packages` as `GITHUB_ACTOR` / `GITHUB_TOKEN` (or Gradle
+Releases publish from CI on a `vX.Y.Z` tag that matches `version` in `build.gradle.kts`; the
+workflow uses the GitHub-hosted `GITHUB_TOKEN` with `packages: write`. To publish from a machine,
+set a PAT with `read:packages` and `write:packages` as `GITHUB_ACTOR` / `GITHUB_TOKEN` (or Gradle
 properties `gpr.user` / `gpr.token`) — never committed:
 
 ```sh
-./gradlew publish
+task publish
 ```
+
+CI runs `task check` on tags/manual dispatch, `task scan:deps` daily and on manual dispatch, and
+`task publish` on tags. Renovate groups weekly minor/patch updates; lockfile maintenance keeps
+`gradle.lockfile` fresh.

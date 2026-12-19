@@ -6,6 +6,23 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- rsk project setup (`.rsk/`): kotlin-architect, android-architect, repo-tooling-architect,
+  ci-cd-architect, test-designer, logic-cleaner, docs-architect, commit-author, token-economy,
+  adhd-mode, comment-hygiene, rsk-guide, guardrail-builder and blast-radius-reviewer, with
+  auto-loaded pins for rsk-guide, kotlin-architect, repo-tooling-architect, docs-architect,
+  commit-author, token-economy, adhd-mode, comment-hygiene and test-designer.
+- `Taskfile.yml` (build, check, lint, test, deps:lock, publish, publish:local, scan:deps,
+  scan:fs, scan:secrets, scan, ci:local), `mise.toml` pins (Java 21, Task, Trivy, osv-scanner,
+  act, rsk, rbg), `renovate.json` and Gradle dependency locking (`gradle.lockfile`).
+- CI/CD in `.github/workflows/ci.yml`: check on tags/manual dispatch, osv-scanner dependency scan
+  daily/manual dispatch, and GitHub Packages publish on matching `vX.Y.Z` tags.
+- Backlog workflow: `ralvabacklog` skill installed and pinned, `rbg mcp --read-only` registered in
+  `.mcp.json`, `opencode.json` and `.agents/mcp_config.json`, `docs/README.md` + templates added, and
+  initial items recorded (`cg1cb6` done, `7yjzpe` pending KMP targets).
+- Corrected GitHub org references to `ralvarez-kt`.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

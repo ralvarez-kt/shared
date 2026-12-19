@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "rbg": {
+      "args": [
+        "mcp",
+        "--read-only"
+      ],
+      "command": "rbg"
+    },
+    "rsk": {
+      "args": [
+        "mcp",
+        "--read-only"
+      ],
+      "command": "rsk"
+    }
+  }
+}

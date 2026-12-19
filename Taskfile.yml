@@ -1,0 +1,62 @@
+version: '3'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmd: task --list
+
+  build:
+    desc: Assemble the JVM publication artifacts
+    cmd: ./gradlew assemble --no-daemon
+
+  check:
+    desc: Run ktlint, detekt and JVM tests
+    cmd: ./gradlew check --no-daemon
+
+  lint:
+    desc: Run ktlint and detekt
+    cmd: ./gradlew ktlintCheck detekt --no-daemon
+
+  lint:fix:
+    desc: Auto-format Kotlin sources with ktlint
+    cmd: ./gradlew ktlintFormat --no-daemon
+
+  test:
+    desc: Run JVM unit tests
+    cmd: ./gradlew jvmTest --no-daemon
+
+  deps:lock:
+    desc: Refresh gradle.lockfile from the current dependency resolution
+    cmd: ./gradlew dependencies --write-locks --no-daemon
+
+  publish:
+    desc: Publish dev.ralva:shared to GitHub Packages (needs GITHUB_ACTOR + GITHUB_TOKEN with write:packages)
+    cmd: ./gradlew publish --no-daemon
+
+  publish:local:
+    desc: Publish dev.ralva:shared to Maven Local
+    cmd: ./gradlew publishToMavenLocal --no-daemon
+
+  scan:deps:
+    desc: Scan dependency lockfiles with osv-scanner
+    cmd: osv-scanner scan source -r .
+
+  scan:fs:
+    desc: Scan the filesystem for dependency vulnerabilities with Trivy
+    cmd: trivy fs --scanners vuln .
+
+  scan:secrets:
+    desc: Scan the filesystem for leaked secrets with Trivy
+    cmd: trivy fs --scanners secret .
+
+  scan:
+    desc: Run dependency, filesystem and secret scans
+    cmds:
+      - task: scan:deps
+      - task: scan:fs
+      - task: scan:secrets
+
+  ci:local:
+    desc: Run ci.yml locally via act (check and dependency scan jobs)
+    cmds:
+      - act workflow_dispatch -W .github/workflows/ci.yml --action-offline-mode --pull=false --env-file /dev/null

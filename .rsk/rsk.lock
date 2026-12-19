@@ -1,0 +1,95 @@
+version = 2
+
+[[skills]]
+  name = "rsk-guide"
+  version = "0.6.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "kotlin-architect"
+  version = "1.3.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "android-architect"
+  version = "1.1.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "repo-tooling-architect"
+  version = "1.15.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "ci-cd-architect"
+  version = "1.3.1"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "test-designer"
+  version = "1.8.1"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "logic-cleaner"
+  version = "1.1.1"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "docs-architect"
+  version = "1.3.2"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "commit-author"
+  version = "1.12.2"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "token-economy"
+  version = "1.1.3"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "adhd-mode"
+  version = "1.0.3"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "comment-hygiene"
+  version = "0.4.2"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "guardrail-builder"
+  version = "1.0.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "blast-radius-reviewer"
+  version = "1.0.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "@ralvarezdev/skills/ralvabacklog"
+  version = "0.1.0"
+  source = "@ralvarezdev/skills"
+  transport = "git"
+  url = "git@github.com:ralvarezdev/skills.git"
+  commit = "d01fa58b1143830db6bb7b2096b996569609bf5b"
+  tree = "95e46d8fb9d2e675304c6262c2582e219ef43d94"
+  path = "skills/workflows/ralvabacklog"

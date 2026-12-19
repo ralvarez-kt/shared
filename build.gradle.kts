@@ -62,7 +62,7 @@ publishing {
         pom {
             name.set("shared")
             description.set("Kotlin Multiplatform shared primitives for Ralva apps.")
-            url.set("https://github.com/ralvarez-kts/shared")
+            url.set("https://github.com/ralvarez-kt/shared")
             licenses {
                 license {
                     name.set("UNLICENSED")
@@ -73,7 +73,7 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/ralvarez-kts/shared")
+            url = uri("https://maven.pkg.github.com/ralvarez-kt/shared")
             credentials {
                 username = gradleOrEnv("gpr.user", "GITHUB_ACTOR")
                 password = gradleOrEnv("gpr.token", "GITHUB_TOKEN")
@@ -81,3 +81,16 @@ publishing {
         }
     }
 }
+
+configurations
+    .matching {
+        it.name in
+            setOf(
+                "jvmCompileClasspath",
+                "jvmRuntimeClasspath",
+                "jvmTestCompileClasspath",
+                "jvmTestRuntimeClasspath",
+            )
+    }.configureEach {
+        resolutionStrategy.activateDependencyLocking()
+    }
