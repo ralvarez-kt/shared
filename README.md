@@ -58,7 +58,7 @@ For local development, use a composite build instead of publishing:
 
 ```kotlin
 // settings.gradle.kts
-includeBuild("../../../../libraries/ralvarez-kts/shared")
+includeBuild("../../../../libraries/ralvarez-kt/shared")
 ```
 
 ## Publishing
