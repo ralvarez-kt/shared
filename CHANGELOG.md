@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+### Added
+
+- Android target and storage primitives: `KeystoreCipher`, `DatabaseKeyStore` and DataStore-backed `KeyValueStorage` (`DataStoreStorage` / `asKeyValueStorage`).
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

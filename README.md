@@ -30,8 +30,9 @@ task ci:local      # run ci.yml locally via act
 Raw Gradle works too: `./gradlew check`, `./gradlew publishToMavenLocal`. `gradle.lockfile` locks
 the JVM compile/runtime/test classpaths; refresh it with `task deps:lock` when bumping a dependency.
 
-The build currently declares the `jvm` target; Android/desktop/iOS targets are added when a
-consumer needs them.
+The build declares the `jvm` and `android` targets; Android storage primitives (`KeystoreCipher`,
+`DatabaseKeyStore`, `DataStoreStorage`) live in `src/androidMain`. Desktop/iOS targets are added
+when a consumer needs them.
 
 ## Consuming
 

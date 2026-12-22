@@ -5,11 +5,12 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
+    alias(libs.plugins.android.kmp.library)
     `maven-publish`
 }
 
 group = "dev.ralva"
-version = "0.2.0"
+version = "0.3.0"
 
 ktlint {
     version.set(libs.versions.ktlint.get())
@@ -27,6 +28,11 @@ detekt {
 
 kotlin {
     explicitApi()
+    androidLibrary {
+        namespace = "dev.ralva.shared"
+        compileSdk = 36
+        minSdk = 24
+    }
 
     jvm {
         compilerOptions {
@@ -36,6 +42,9 @@ kotlin {
     }
 
     sourceSets {
+        androidMain.dependencies {
+            implementation(libs.androidx.datastore.preferences)
+        }
         commonMain.dependencies {
             api(libs.kotlinx.datetime)
             api(libs.kotlinx.serialization.json)
