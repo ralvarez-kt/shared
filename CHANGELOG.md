@@ -8,6 +8,9 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `ServerUrl` / `ServerUrlResult`: pure self-hosted server URL normaliser (defaults HTTPS, rejects `http://` unless cleartext is allowed, lowercases scheme/host, drops query/fragment/trailing slashes, keeps port and path prefix, validates hostname/IPv6/port).
+- `RalvaFormat`: generic es-ES display formatting (`number`, `thousands`, `durationHm`, `ago`) shared with the Android clients.
+- `AppError.NotFound` (HTTP 404) and `ProblemParser` support for 422 responses and RFC 9457 pointer-array `errors` in addition to object maps.
 - rsk project setup (`.rsk/`): kotlin-architect, android-architect, repo-tooling-architect,
   ci-cd-architect, test-designer, logic-cleaner, docs-architect, commit-author, token-economy,
   adhd-mode, comment-hygiene, rsk-guide, guardrail-builder and blast-radius-reviewer, with

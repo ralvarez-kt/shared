@@ -15,6 +15,11 @@ public sealed interface AppError {
     /** Caller lacks permission for the requested action (HTTP 403). */
     public data object Forbidden : AppError
 
+    /** Requested resource does not exist (HTTP 404). */
+    public data class NotFound(
+        public val detail: String? = null,
+    ) : AppError
+
     /** Server rejected input with field-level validation messages (HTTP 400). */
     public data class Validation(
         public val fields: Map<String, String>,
