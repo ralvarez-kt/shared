@@ -6,6 +6,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### Added
 
 - `ServerUrl` / `ServerUrlResult`: pure self-hosted server URL normaliser (defaults HTTPS, rejects `http://` unless cleartext is allowed, lowercases scheme/host, drops query/fragment/trailing slashes, keeps port and path prefix, validates hostname/IPv6/port).
