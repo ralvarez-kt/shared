@@ -11,3 +11,6 @@ Progress 2026-12-22: ServerUrl, RalvaFormat and ProblemParser improvements lande
 
 
 Progress 2026-12-22: Android storage primitives landed in `dev.ralva:shared:0.3.0` (`KeystoreCipher`, `DatabaseKeyStore`, `DataStoreStorage`) and both apps migrated; remaining is the generic outbox/syncer extraction.
+
+
+Landed 2026-12-22: Android storage (`0.3.0`) and generic outbox/syncer (`0.4.0`) are both published; close this item.

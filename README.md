@@ -10,7 +10,7 @@ Published to GitHub Packages under the `dev.ralva` group.
 
 - `src/commonMain/kotlin/dev/ralva/shared/` — pure Kotlin primitives (`AppError`, `Money`,
   `ProblemParser`, `KeyValueStorage`, `CacheStore`, `OAuthProtocol`, `ThemeMode`, `ServerUrl`,
-  `RalvaFormat`, dates)
+  `RalvaFormat`, `OutboxRecord`/`OutboxSyncer`, dates)
 - `src/jvmTest/kotlin/dev/ralva/shared/` — JVM tests
 
 ## Develop

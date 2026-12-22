@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+### Added
+
+- Generic offline outbox contracts and `OutboxSyncer` (`OutboxRecord`, `OutboxStore`, `OutboxPushOutcome`, `OutboxPusher`, `OutboxSyncReport`) with retry/rejection semantics and tests.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

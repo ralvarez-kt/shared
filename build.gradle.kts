@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "dev.ralva"
-version = "0.3.0"
+version = "0.4.0"
 
 ktlint {
     version.set(libs.versions.ktlint.get())
@@ -50,6 +50,7 @@ kotlin {
             api(libs.kotlinx.serialization.json)
         }
         jvmTest.dependencies {
+            implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlin.test.junit5)
             implementation(libs.junit.jupiter)
             runtimeOnly(libs.junit.platform.launcher)
