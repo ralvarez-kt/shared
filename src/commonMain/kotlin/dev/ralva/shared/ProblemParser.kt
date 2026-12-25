@@ -14,14 +14,6 @@ import kotlinx.serialization.json.jsonPrimitive
 private val ProblemJson = Json { ignoreUnknownKeys = true }
 
 public object ProblemParser {
-    private const val HTTP_BAD_REQUEST = 400
-    private const val HTTP_UNAUTHORIZED = 401
-    private const val HTTP_FORBIDDEN = 403
-    private const val HTTP_NOT_FOUND = 404
-    private const val HTTP_CONFLICT = 409
-    private const val HTTP_UNPROCESSABLE_ENTITY = 422
-    private const val HTTP_TOO_MANY_REQUESTS = 429
-
     /** Converts a non-2xx HTTP response body and headers into a domain [AppError]. */
     public fun parse(
         statusCode: Int,
@@ -29,16 +21,27 @@ public object ProblemParser {
         retryAfterHeader: String? = null,
     ): AppError {
         val obj = parseObjectOrNull(rawBody)
-        val detail = obj?.string("detail")
-        val referenceId = obj?.string("reference") ?: obj?.string("request_id")
+        val detail = obj?.string(ProblemFields.DETAIL)
+        val referenceId =
+            obj?.string(ProblemFields.REFERENCE)
+                ?: obj?.string(ProblemFields.REQUEST_ID)
+                ?: obj?.string(ProblemFields.CORRELATION_ID)
 
         return when (statusCode) {
-            HTTP_UNAUTHORIZED -> AppError.Unauthorized
-            HTTP_FORBIDDEN -> AppError.Forbidden
-            HTTP_NOT_FOUND -> AppError.NotFound(detail = detail)
-            HTTP_BAD_REQUEST, HTTP_UNPROCESSABLE_ENTITY -> AppError.Validation(extractFieldErrors(obj, detail))
-            HTTP_CONFLICT -> AppError.Conflict(detail = detail)
-            HTTP_TOO_MANY_REQUESTS -> AppError.RateLimited(retryAfterHeader?.toLongOrNull())
+            HttpStatus.UNAUTHORIZED -> AppError.Unauthorized
+
+            HttpStatus.FORBIDDEN -> AppError.Forbidden
+
+            HttpStatus.NOT_FOUND -> AppError.NotFound(detail = detail)
+
+            HttpStatus.BAD_REQUEST,
+            HttpStatus.UNPROCESSABLE_ENTITY,
+            -> AppError.Validation(extractFieldErrors(obj, detail))
+
+            HttpStatus.CONFLICT -> AppError.Conflict(detail = detail)
+
+            HttpStatus.TOO_MANY_REQUESTS -> AppError.RateLimited(retryAfterHeader?.toLongOrNull())
+
             else -> AppError.Server(statusCode = statusCode, referenceId = referenceId)
         }
     }
@@ -62,7 +65,7 @@ public object ProblemParser {
         detail: String?,
     ): Map<String, String> {
         val fields = mutableMapOf<String, String>()
-        when (val errors = obj?.get("errors")) {
+        when (val errors = obj?.get(ProblemFields.ERRORS)) {
             is JsonObject -> {
                 errors.forEach { (key, value) ->
                     fields[key] = runCatching { value.jsonPrimitive.content }.getOrElse { value.toString() }
@@ -72,8 +75,10 @@ public object ProblemParser {
             is JsonArray -> {
                 errors.forEach { element ->
                     val item = element as? JsonObject ?: return@forEach
-                    val pointer = item.string("pointer")?.takeIf { it.isNotBlank() } ?: "request"
-                    val message = item.string("detail") ?: item.string("title")
+                    val pointer =
+                        item.string(ProblemFields.POINTER)?.takeIf { it.isNotBlank() }
+                            ?: ProblemFields.FALLBACK_FIELD
+                    val message = item.string(ProblemFields.DETAIL) ?: item.string(ProblemFields.TITLE)
                     if (!message.isNullOrBlank()) fields.putIfAbsent(pointer, message)
                 }
             }
@@ -81,7 +86,7 @@ public object ProblemParser {
             else -> {}
         }
         if (fields.isEmpty() && !detail.isNullOrBlank()) {
-            fields["request"] = detail
+            fields[ProblemFields.FALLBACK_FIELD] = detail
         }
         return fields
     }

@@ -23,6 +23,9 @@ internal class ProblemParserTest {
 
         val server = assertIs<AppError.Server>(ProblemParser.parse(503, """{"reference":"req-123"}"""))
         assertEquals("req-123", server.referenceId)
+
+        val correlated = assertIs<AppError.Server>(ProblemParser.parse(500, """{"correlation_id":"corr-456"}"""))
+        assertEquals("corr-456", correlated.referenceId)
     }
 
     @Test
