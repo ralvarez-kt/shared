@@ -6,6 +6,14 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+### Added
+
+- KMP-safe exact arbitrary-precision `Decimal` backed by normalized base-10 digits (for `NUMERIC(20,8)` rates, unit costs, and frozen USD amounts).
+- Shared `HttpStatus` and `ProblemFields` constants in `ProtocolDefaults.kt`.
+- `correlation_id` parsing in `ProblemParser`.
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
