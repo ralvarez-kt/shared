@@ -283,3 +283,63 @@ Manage per-item Markdown backlogs in git (`docs/backlog/`), local stdio MCP, and
 
 Invoke the full skill when: creating/triaging/checking `docs/backlog` items with `rbg`, configuring `rbg mcp`, or running `rbg push`.
 Full guide: invoke the ralvabacklog skill.
+
+## security-reviewer v1.1.1
+
+Cross-language code and configuration security review: injection, authz, secrets, insecure defaults, deserialization, CSRF/SSRF/IDOR, dependency vulns. Not a penetration test.
+
+### Always-on rules
+- Two passes: tool pass (gitleaks, semgrep, gosec, bandit, trivy, npm audit / pip-audit), then a read pass of the diff. Tools miss intent.
+- Every SQL query uses parameter binding. Subprocess calls use list-form args.
+- Passwords: Argon2id. Pin the JWT algorithm. Verify `aud` and `iss` for external IdP tokens.
+- Tenant or customer id comes from the authenticated context, never from the request body.
+- Check authorization per endpoint; do not assume middleware did it.
+- Secrets: none in code, committed env files, Dockerfile layers, or logs. Rotate any secret ever committed, even if later removed.
+- Parse untrusted input strictly: `yaml.safe_load`, strict JSON decoding, XML external entities disabled.
+- Every resource lookup checks ownership. Return 404, not 403, for another caller's resource.
+- Validate user-supplied outbound URLs (block private ranges, require HTTPS, allow-list).
+- Login endpoints: rate-limit aggressively; errors say "Invalid credentials", never reveal whether a user exists.
+- Rate-limit per caller, not per IP.
+- Report each finding as Critical, High, Medium, Low or Info, with file:line, evidence and fix. End with a one-sentence summary.
+
+### Hard constraints
+- Never put tokens in URLs. Use `Authorization: Bearer` only.
+- Never use `Access-Control-Allow-Origin: *` on authenticated endpoints.
+- Never `pickle.loads` untrusted data. Never `yaml.load`; use `yaml.safe_load`.
+- Never accept the algorithm a token claims; never allow `none`.
+- Never use `:latest` tags in Dockerfiles. Never hand-edit lockfiles.
+- Flag deeper work (threat model, compliance audit, pentest) explicitly; do not claim it is covered.
+
+Invoke the full skill when: the user asks for a security review or audit, before release of a service touching auth, payments, PII or external integration, after dependency updates with security advisories, or for a new endpoint, auth flow or SQL query.
+
+Full guide: invoke the security-reviewer skill.
+
+## android-architect v1.2.0
+
+Native Android and Jetpack Compose standards (AGP 9, Kotlin 2.5, compileSdk 36, minSdk 24).
+
+### Always-on rules
+- AGP 9 built-in Kotlin: never apply `kotlin-android`; configure `KotlinAndroidProjectExtension` in `build-logic`.
+- Align Compose BOM, `compileSdk`, and AGP (`2026.04.01` -> SDK `36` / AGP `9.0.1`); enable `desugar_jdk_libs` whenever `minSdk < 26` uses `java.time`.
+- Pure JVM `:core:{model,network,data}` modules never import `android.*` or hold `Context`; features never import `:core:network` or `:core:database`.
+- KMP-ready day one: Ktor (OkHttp engine), kotlinx.serialization, Koin/manual DI, KMP Room or SQLDelight, kotlinx-datetime, `Long` minor units or a KMP decimal library, DataStore, AndroidX `ViewModel` (not `AndroidViewModel`); keep Keystore, BiometricPrompt, Glance, WorkManager and SQLCipher behind Android-edge interfaces; never pass `Context` into repositories, API clients or ViewModels.
+- Adaptive shell by window size class (`<600dp` bar, `600-839dp` rail, `840dp+` drawer + list-detail); edge-to-edge + `heightIn(min = ...)` for 200% font scale; debug `shortcuts.xml` override for `.debug` suffix.
+- Direct Android Keystore AES-GCM (shared helper) or DataStore + Tink for secrets; Room (`exportSchema = true` + committed schemas) + `net.zetetic:sqlcipher-android` (16KB page aligned, Keystore-wrapped 32-byte key).
+- OIDC + PKCE in Custom Tabs (RFC 8252) + Credential Manager passkeys + Bearer/rotating refresh tokens via a thread-safe authenticator/interceptor (Ktor Auth/refresh on OkHttp engine for KMP-candidate apps, or OkHttp `Authenticator` at the Android/JVM edge) behind `AuthStore`; bind origin with `/.well-known/assetlinks.json`.
+- `allowBackup="false"`, `usesCleartextTraffic="false"`, `setRecentsScreenshotEnabled(false)` (API 33+) + `FLAG_SECURE` (<33 or locked); clear session + DB cache on sign-out.
+- Declare `POST_NOTIFICATIONS` inside the library module calling `notify()` + runtime permission check; mask Glance widget amounts by default; share colors via `WidgetPalette`.
+- Play Vitals only for v1; optional self-hosted GlitchTip post-v1 with `beforeSend` PII scrubbing and R8 mapping upload.
+- TalkBack roles/headings/chart summaries + decorative `clearAndSetSemantics {}`; Roborazzi matrix (`320x568`, `390x844` light/dark, `720x900`, `1160x960`, 200% font scale) inspected visually.
+- Release enables minify + shrinkResources + `.aab`; keep `kotlinx.serialization` (generated + internal cache) and `net.zetetic.**` in R8 rules.
+
+### Hard constraints
+- Never apply `org.jetbrains.kotlin.android` on AGP 9+.
+- Never use deprecated `EncryptedSharedPreferences` / `security-crypto` or abandoned `android-database-sqlcipher`.
+- Never use embedded WebViews for OAuth/OIDC sign-in or commit client secrets.
+- Never hardcode raw `Color(0x...)` in feature modules or omit `POST_NOTIFICATIONS` runtime checks.
+- Never ship Room v1 with `exportSchema = false`.
+- Never leak `android.content.Context` or platform-only types (Keystore, BiometricPrompt, Glance, WorkManager, SQLCipher) into domain/shared code; wrap them in Android-edge interfaces.
+
+Invoke the full skill when: scaffolding, writing, reviewing or releasing a native Android Kotlin / Jetpack Compose app.
+
+Full guide: invoke the android-architect skill.

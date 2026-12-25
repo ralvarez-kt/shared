@@ -93,3 +93,9 @@ version = 2
   commit = "d01fa58b1143830db6bb7b2096b996569609bf5b"
   tree = "95e46d8fb9d2e675304c6262c2582e219ef43d94"
   path = "skills/workflows/ralvabacklog"
+
+[[skills]]
+  name = "security-reviewer"
+  version = "1.1.1"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"

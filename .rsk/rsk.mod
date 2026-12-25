@@ -1,6 +1,6 @@
 version = 2
 tools = ["claude-code", "opencode", "antigravity"]
-pinned = ["rsk-guide", "kotlin-architect", "repo-tooling-architect", "docs-architect", "commit-author", "token-economy", "adhd-mode", "comment-hygiene", "test-designer", "@ralvarezdev/skills/ralvabacklog"]
+pinned = ["rsk-guide", "kotlin-architect", "repo-tooling-architect", "docs-architect", "commit-author", "token-economy", "adhd-mode", "comment-hygiene", "test-designer", "@ralvarezdev/skills/ralvabacklog", "security-reviewer", "android-architect"]
 
 [skills]
   "@ralvarezdev/skills/ralvabacklog" = "*"
@@ -16,5 +16,6 @@ pinned = ["rsk-guide", "kotlin-architect", "repo-tooling-architect", "docs-archi
   logic-cleaner = "*"
   repo-tooling-architect = "*"
   rsk-guide = "*"
+  security-reviewer = "*"
   test-designer = "*"
   token-economy = "*"
