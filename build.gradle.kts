@@ -23,7 +23,7 @@ ktlint {
 detekt {
     buildUponDefaultConfig.set(true)
     config.setFrom(rootProject.files("config/detekt/detekt.yml"))
-    source.setFrom(files("src/commonMain/kotlin", "src/jvmTest/kotlin"))
+    source.setFrom(files("src/commonMain/kotlin", "src/androidMain/kotlin", "src/jvmTest/kotlin"))
 }
 
 kotlin {
@@ -32,6 +32,9 @@ kotlin {
         namespace = "dev.ralva.shared"
         compileSdk = 36
         minSdk = 24
+        compilerOptions {
+            allWarningsAsErrors.set(true)
+        }
     }
 
     jvm {
