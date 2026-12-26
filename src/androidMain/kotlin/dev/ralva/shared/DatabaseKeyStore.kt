@@ -13,8 +13,16 @@ public class DatabaseKeyStore(
     private val keyBytes: Int = DEFAULT_KEY_BYTES,
 ) {
     public suspend fun loadOrCreateKey(): ByteArray {
-        val existing = storage.readString(storageKey)?.let { KeystoreCipher.decrypt(alias, it) }
-        if (existing != null && existing.size == keyBytes) return existing
+        val encoded = storage.readString(storageKey)
+        if (encoded != null) {
+            val existing = KeystoreCipher.decrypt(alias, encoded)
+            if (existing.size != keyBytes) {
+                throw KeystoreDecryptionException(
+                    "Decrypted database key for alias '$alias' has length ${existing.size}, expected $keyBytes",
+                )
+            }
+            return existing
+        }
         val fresh = ByteArray(keyBytes)
         SecureRandom().nextBytes(fresh)
         storage.writeString(storageKey, KeystoreCipher.encrypt(alias, fresh))
