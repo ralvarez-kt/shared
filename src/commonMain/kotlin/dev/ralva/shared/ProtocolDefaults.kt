@@ -26,6 +26,7 @@ public object HttpStatus {
     public const val FORBIDDEN: Int = 403
     public const val NOT_FOUND: Int = 404
     public const val CONFLICT: Int = 409
+    public const val PRECONDITION_FAILED: Int = 412
     public const val UNPROCESSABLE_ENTITY: Int = 422
     public const val TOO_MANY_REQUESTS: Int = 429
     public const val INTERNAL_SERVER_ERROR: Int = 500

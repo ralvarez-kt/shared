@@ -2,6 +2,7 @@ package dev.ralva.shared.ktor
 
 import dev.ralva.shared.AppError
 import dev.ralva.shared.AppResult
+import dev.ralva.shared.HttpStatus
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -14,6 +15,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.IOException
+import java.nio.channels.UnresolvedAddressException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -94,5 +96,31 @@ class ApiRunnerTest {
             val result = runner.callUnit { throw IOException("offline") }
             val failure = assertIs<AppResult.Failure>(result)
             assertIs<AppError.Network>(failure.error)
+        }
+
+    @Test
+    fun mapsUnresolvedAddressExceptionToNetworkError() =
+        runBlocking {
+            val result = runner.callUnit { throw UnresolvedAddressException() }
+            val failure = assertIs<AppResult.Failure>(result)
+            assertIs<AppError.Network>(failure.error)
+        }
+
+    @Test
+    fun executesCustomResponseWrapperAndExposesPreconditionFailedStatus() =
+        runBlocking {
+            assertEquals(412, HttpStatus.PRECONDITION_FAILED)
+            val result =
+                runner.execute(
+                    block = { Pair(HttpStatus.PRECONDITION_FAILED, """{"detail":"stale"}""") },
+                    isSuccess = { it.first in HttpStatus.OK_RANGE_START..HttpStatus.OK_RANGE_END },
+                    decode = { it.second },
+                    statusCode = { it.first },
+                    rawBody = { it.second },
+                    retryAfter = { null },
+                )
+            val failure = assertIs<AppResult.Failure>(result)
+            val server = assertIs<AppError.Server>(failure.error)
+            assertEquals(HttpStatus.PRECONDITION_FAILED, server.statusCode)
         }
 }
