@@ -75,7 +75,7 @@ class ApiRunnerTest {
             val result = runner.callUnit { client.get("https://example.test/bad") }
             val failure = assertIs<AppResult.Failure>(result)
             val error = assertIs<AppError.Validation>(failure.error)
-            assertEquals("bad format", error.fieldErrors["email"])
+            assertEquals("bad format", error.fields["email"])
             client.close()
         }
 
