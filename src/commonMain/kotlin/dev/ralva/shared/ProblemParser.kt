@@ -11,7 +11,13 @@ import kotlinx.serialization.json.jsonPrimitive
 /**
  * Maps HTTP error codes and RFC 9457 Problem+JSON payloads into typed [AppError] values.
  */
-private val ProblemJson = Json { ignoreUnknownKeys = true }
+private val ProblemJson =
+    Json {
+        ignoreUnknownKeys = true
+        coerceInputValues = true
+        encodeDefaults = false
+        explicitNulls = false
+    }
 
 public object ProblemParser {
     /** Converts a non-2xx HTTP response body and headers into a domain [AppError]. */
