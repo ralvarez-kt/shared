@@ -4,4 +4,5 @@ name: shared
 sections:
     - shared
     - unsorted
+    - diagrams
 ---
