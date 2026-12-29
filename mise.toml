@@ -3,7 +3,7 @@
 
 [tools]
 "github:ralvarez-ai/ralvaskills" = "3.11.0"
-"go:go.ralva.dev/ralvabacklog/cmd/rbg" = "0.2.0"
+"go:go.ralva.dev/ralvabacklog/cmd/rbg" = "0.3.0"
 java = "temurin-21"
 task = "3.55.0"
 trivy = "0.70.0"
