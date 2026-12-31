@@ -6,6 +6,24 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-31
+
+### Added
+
+- `:shared-ktor` module (`dev.ralva:shared-ktor`): optional Ktor `ApiRunner` that wraps Ktor calls into `AppResult` via `ProblemParser`, rethrows `CancellationException` and forwards `Retry-After`, keeping the core `shared` module Ktor-free.
+- Generic `ApiRunner.execute`: one error, cancellation and retry-after mapping path shared by any response wrapper (plain Ktor `HttpResponse` or generated OpenAPI wrappers).
+- `HttpStatus.PRECONDITION_FAILED` (412) and JVM expect/actual DNS error mapping (`PlatformError`).
+- MIT `LICENSE` file.
+
+### Changed
+
+- The build lints `androidMain` and fails on warnings.
+
+### Fixed
+
+- `ProblemJson` serialization flags aligned with `IdentityJson`: `coerceInputValues` enabled, default and explicit-null fields omitted.
+- `KeystoreCipher` and `DatabaseKeyStore` fail loudly on decrypt errors (`KeystoreDecryptionException`) instead of returning null or silently minting a new key; randomized encryption is required.
+
 ## [0.5.0] - 2026-12-25
 
 ### Added
