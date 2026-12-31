@@ -14,7 +14,7 @@ version = 2
 
 [[skills]]
   name = "android-architect"
-  version = "1.5.0"
+  version = "1.7.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -99,3 +99,23 @@ version = 2
   version = "1.4.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
+
+[[skills]]
+  name = "@ralvarezdev/skills/kt-house-libs"
+  version = "0.1.0"
+  source = "@ralvarezdev/skills"
+  transport = "git"
+  url = "git@github.com:ralvarezdev/skills.git"
+  commit = "df53591bf93f79157fad4eb5d9317ff7d7b18542"
+  tree = "c37aa871c5e17a44fc0efeb76b88ead6206f282e"
+  path = "skills/languages/kotlin/kt-house-libs"
+
+[[skills]]
+  name = "@ralvarezdev/skills/ui-estate-surfaces"
+  version = "0.1.0"
+  source = "@ralvarezdev/skills"
+  transport = "git"
+  url = "git@github.com:ralvarezdev/skills.git"
+  commit = "df53591bf93f79157fad4eb5d9317ff7d7b18542"
+  tree = "d79888f194f3b668887ecf55fc471fe89a29bea6"
+  path = "skills/workflows/ui-estate-surfaces"

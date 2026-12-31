@@ -292,7 +292,7 @@ Invoke the full skill when: the user asks for a security review or audit, before
 
 Full guide: invoke the security-reviewer skill.
 
-## android-architect v1.5.0
+## android-architect v1.7.0
 
 Native Android + Jetpack Compose (AGP 9, Kotlin 2.5, compileSdk 36, minSdk 24).
 
@@ -304,6 +304,7 @@ Native Android + Jetpack Compose (AGP 9, Kotlin 2.5, compileSdk 36, minSdk 24).
 - `targetSdk 36`: predictive back on by default (`BackHandler`/`PredictiveBackHandler`/`OnBackPressedDispatcher`, not `onBackPressed()`); `screenOrientation`/`resizeableActivity="false"` ignored on `sw >= 600dp`.
 - Compose lifecycle: `collectAsStateWithLifecycle()` (`lifecycle-runtime-compose`), `rememberSaveable`/`SavedStateHandle` (IDs/primitives only), stable `key` + `contentType` on `Lazy*`, side effects in effect APIs, one-shot events via state or `Channel` + `repeatOnLifecycle(STARTED)`.
 - Secrets: Keystore AES-GCM (`RandomizedEncryptionRequired(true)`, fresh IV, catch invalidation/`AEADBadTagException` to fail closed) or DataStore + Tink; Room (`exportSchema = true`) + `sqlcipher-android` (zero original unwrapped `key`, never `copyOf()` given to factory; new factory on reopen). `allowBackup="false"` + `dataExtractionRules` (exclude cloud + D2D on API 31+) + `fullBackupContent` (API 24-30), `usesCleartextTraffic="false"`, `setRecentsScreenshotEnabled(false)` + `FLAG_SECURE`; clear session + DB on sign-out.
+- Offline caching: start with JSON snapshot table (`etag`, TTL + byte-cap prune, separate `outbox_ops`) + tested Room migrations; promote to normalized tables / `RemoteMediator` only for large datasets or offline SQL queries. Keep SQLCipher for sensitive/financial apps only.
 - Auth: OIDC + PKCE Custom Tabs + Credential Manager passkeys + `AuthStore` refresh (injectable engine, `isTerminalError`, lazy restore, `{refresh_token}` logout); tri-state offline outbox outcomes; `assetlinks.json`.
 - Notifications/widgets: `POST_NOTIFICATIONS` in lib + runtime check; mask Glance amounts; share `WidgetPalette`. Play Vitals v1; GlitchTip post-v1 (PII scrub + R8 maps).
 - A11y & snapshots: TalkBack roles/headings/`clearAndSetSemantics {}`; Roborazzi matrix (320/390 L+D/720/1160/200% scale) over catalog + core routes. M3 `Snackbar`: content overload in padded `Box` (avoid `.border` on `snackbarData`). Locale dates; tested money grouping.
