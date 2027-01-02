@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "shared"
 include(":shared-ktor")
+include(":shared-room")

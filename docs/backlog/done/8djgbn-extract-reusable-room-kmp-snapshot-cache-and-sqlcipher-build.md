@@ -22,3 +22,13 @@ related:
   - `repuestos-edge-insiders`: `android/core/database/.../RoomCacheStore.kt` (`InsidersDatabaseFactory.openEncrypted`)
 - Verified 2-way `RoomOutboxStore` duplication: `ralvagym` (`RoomStores.kt`) and `repuestos-edge-insiders` (`RoomOutboxStore.kt`) share the 8-field `OutboxEntity <-> OutboxRecord` mapping, while `ralvafi` uses a richer `OutboxOp` model (`seq`, `userId`, `profileId`, `baseVersion`, temp-id remapping, coalescing).
 - Deferred `:shared-room` scaffold pending an explicit decision: unlike JVM-only `:shared-ktor`, `:shared-room` needs an Android target, pinned Room/SQLCipher versions aligned across all 3 apps (plus `gradle.lockfile` updates), and an `AGENTS.md` exception allowing optional Android infrastructure artifacts.
+
+## Extraction (2027-01-02)
+- Added optional `:shared-room` subproject (`dev.ralva:shared-room`, keeping Room/SQLCipher out of root `:shared` and leaving root `gradle.lockfile` unchanged) pinned to the exact versions shared across all 3 apps (`room = "2.8.5"`, `sqlcipher = "4.22.0"`, `sqlite = "2.7.0"`):
+  - `shared-room/src/commonMain/kotlin/dev/ralva/shared/room/SnapshotCacheStore.kt`: `SnapshotCacheRecord`, `SnapshotCacheDao`, and lazy `SnapshotCacheStore` implementing `EtagCacheStore`.
+  - `shared-room/src/commonMain/kotlin/dev/ralva/shared/room/LazyDatabaseOpener.kt`: `LazyDatabaseOpener<T>` (`@Volatile` + `Mutex` + dispatcher) and `withZeroedDatabaseKeyCopy`.
+  - `shared-room/src/androidMain/kotlin/dev/ralva/shared/room/SqlCipherDatabaseBuilder.kt`: `openEncryptedRoomDatabase` and `lazyEncryptedRoomDatabase`.
+- Added JVM unit tests in `shared-room/src/jvmTest/kotlin/dev/ralva/shared/room/{SnapshotCacheStoreTest,LazyDatabaseOpenerTest}.kt`.
+- Note: update `AGENTS.md` when standardizing optional Android infrastructure artifacts; Room/SQLCipher consumer migrations remain in app repos (`ralvafi`, `ralvagym`, `repuestos-edge-insiders`).
+
+**2027-01-02 done:** Added `:shared-room` module (`SnapshotCacheStore`, `LazyDatabaseOpener`, `SqlCipherDatabaseBuilder`) with JVM unit tests. `./gradlew check --offline --no-daemon` (48 tasks) and `test-check-kmp-boundaries.sh` pass.
