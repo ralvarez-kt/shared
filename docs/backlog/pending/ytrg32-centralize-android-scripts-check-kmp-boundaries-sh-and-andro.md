@@ -13,3 +13,7 @@ topics:
 - `android/.editorconfig`: 3 exact copies
 
 Move boundary checks into a shared Gradle convention plugin / task or one shared script in `ralvarez-kt/shared`.
+
+## Progress (2027-01-01)
+- Added canonical [check-kmp-boundaries.sh](../../../scripts/check-kmp-boundaries.sh) (union of `insiders` and `ralvafi` rules, optional `--ban-material-icons` flag, accepts `[repo_android_root]`) and [config/android/.editorconfig](../../../config/android/.editorconfig).
+- Remaining: switch consumer repos (`ralvafi`, `ralvagym`, `repuestos-edge-insiders`) to invoke the shared script/config once released or via convention plugin.
