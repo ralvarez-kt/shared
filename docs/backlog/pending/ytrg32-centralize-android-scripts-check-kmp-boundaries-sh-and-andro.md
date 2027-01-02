@@ -22,4 +22,6 @@ Move boundary checks into a shared Gradle convention plugin / task or one shared
   - `ralvafi` `90ded00d`
   - `repuestos-edge-insiders` `d8585706` (`--ban-material-icons`)
   - `ralvagym` `2a505c3`
-- Verified all three scripts pass cleanly. Remaining: optional CI/convention-plugin distribution of `check-kmp-boundaries.sh` and `config/android/.editorconfig`.
+- Verified all three scripts pass cleanly. Verified all three consumer `android/.editorconfig` files are byte-identical to `config/android/.editorconfig`.
+- Documented both canonical artifacts in `README.md` (`Shared Android tooling`).
+- Remaining: optional CI/convention-plugin distribution of `check-kmp-boundaries.sh` and `config/android/.editorconfig` (note: `ralvafi`'s local CI fallback regex omits `Base64|SecureRandom|javax.crypto`).

@@ -79,6 +79,16 @@ Raw Gradle works too: `./gradlew ktlintFormat check --no-daemon` (note: run Grad
 when also building consumers via composite builds). `gradle.lockfile` locks the JVM classpaths;
 update it with `task deps:lock` when changing dependencies.
 
+## Shared Android tooling
+
+Canonical scripts and config shared across `ralvafi`, `ralvagym`, and `repuestos-edge-insiders`:
+
+- `scripts/check-kmp-boundaries.sh [--ban-material-icons] [repo_android_root]` — checks KMP-candidate
+  modules for forbidden platform imports (consumer scripts delegate to it when the sibling checkout
+  exists).
+- `config/android/.editorconfig` — canonical Android `.editorconfig` mirrored into each app's
+  `android/.editorconfig`.
+
 ## Publishing
 
 CI publishes on a `vX.Y.Z` tag matching `version` in `build.gradle.kts` using `GITHUB_TOKEN`
