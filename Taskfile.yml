@@ -10,8 +10,14 @@ tasks:
     cmd: ./gradlew assemble --no-daemon
 
   check:
-    desc: Run ktlint, detekt and JVM tests
-    cmd: ./gradlew check --no-daemon
+    desc: Run ktlint, detekt, JVM tests and shared Android tooling self-tests
+    cmds:
+      - ./gradlew check --no-daemon
+      - task: tooling:check
+
+  tooling:check:
+    desc: Run self-tests for scripts/check-kmp-boundaries.sh and config/android/.editorconfig
+    cmd: bash scripts/test-check-kmp-boundaries.sh
 
   lint:
     desc: Run ktlint and detekt

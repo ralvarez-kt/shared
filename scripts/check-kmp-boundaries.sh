@@ -3,16 +3,42 @@
 # Usage: check-kmp-boundaries.sh [--ban-material-icons] [repo_android_root]
 set -euo pipefail
 
+usage() {
+  echo "Usage: check-kmp-boundaries.sh [--ban-material-icons] [repo_android_root]"
+}
+
 ban_icons=0
 root_arg=""
 for arg in "$@"; do
   case "$arg" in
-    --ban-material-icons) ban_icons=1 ;;
-    *) root_arg="$arg" ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --ban-material-icons)
+      ban_icons=1
+      ;;
+    -*)
+      echo "Unknown option: $arg" >&2
+      usage >&2
+      exit 2
+      ;;
+    *)
+      if [ -n "$root_arg" ]; then
+        echo "Unexpected extra argument: $arg" >&2
+        usage >&2
+        exit 2
+      fi
+      root_arg="$arg"
+      ;;
   esac
 done
 
 if [ -n "$root_arg" ]; then
+  if [ ! -d "$root_arg" ]; then
+    echo "Android root directory not found: $root_arg" >&2
+    exit 2
+  fi
   cd "$root_arg"
 else
   cd "$(dirname "$0")/.."

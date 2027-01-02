@@ -31,6 +31,7 @@ jobs:
         with:
           gradle-home-cache-cleanup: true
       - run: ./gradlew check --no-daemon
+      - run: bash scripts/test-check-kmp-boundaries.sh
 
   deps:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'

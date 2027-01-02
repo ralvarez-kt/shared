@@ -24,4 +24,6 @@ Move boundary checks into a shared Gradle convention plugin / task or one shared
   - `ralvagym` `2a505c3`
 - Verified all three scripts pass cleanly. Verified all three consumer `android/.editorconfig` files are byte-identical to `config/android/.editorconfig`.
 - Documented both canonical artifacts in `README.md` (`Shared Android tooling`).
-- Remaining: optional CI/convention-plugin distribution of `check-kmp-boundaries.sh` and `config/android/.editorconfig` (note: `ralvafi`'s local CI fallback regex omits `Base64|SecureRandom|javax.crypto`).
+- Remaining: optional CI/convention-plugin distribution of `check-kmp-boundaries.sh` and `config/android/.editorconfig`.
+- Hardened [check-kmp-boundaries.sh](../../../scripts/check-kmp-boundaries.sh) (`--help`, reject unknown flags, reject extra positional args, verify target dir exists), added [test-check-kmp-boundaries.sh](../../../scripts/test-check-kmp-boundaries.sh) covering all forbidden import families, `androidx.room` allowlist, `--ban-material-icons`, and `config/android/.editorconfig` parity with root `.editorconfig`, and wired `tooling:check` into `Taskfile.yml` and `.github/workflows/ci.yml`.
+- Read-only check confirmed `ralvafi`, `ralvagym`, and `repuestos-edge-insiders` already have byte-identical `android/.editorconfig` and delegate `check-kmp-boundaries.sh` here. Note: `ralvafi`'s local CI fallback regex already includes `Base64|SecureRandom|javax.crypto` (only its stderr message omits them).
