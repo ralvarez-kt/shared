@@ -2,7 +2,7 @@
 
 # Pinned skills
 
-## rsk-guide v0.7.0
+## rsk-guide v0.8.1
 
 Operator summary for the `rsk` CLI: `.rsk/` manifests, sources/trust, tool permissions, bundles, global installs, and `rsk mcp`.
 
@@ -31,7 +31,7 @@ Operator summary for the `rsk` CLI: `.rsk/` manifests, sources/trust, tool permi
 
 Full guide: invoke the rsk-guide skill.
 
-## kotlin-architect v1.4.0
+## kotlin-architect v1.5.1
 
 Kotlin 2.5 language and toolchain standards for JVM and multiplatform code.
 
@@ -50,7 +50,7 @@ Kotlin 2.5 language and toolchain standards for JVM and multiplatform code.
 
 Full guide: invoke the kotlin-architect skill.
 
-## repo-tooling-architect v1.18.0
+## repo-tooling-architect v1.19.0
 
 Repo-root tooling: `.editorconfig`, `.gitignore`, agent ignore files, pins, task runner, pre-commit, env files, Renovate, scanners, `AGENTS.md`.
 
@@ -76,7 +76,7 @@ Invoke the full skill when: scaffolding/auditing repo tooling, pins, tasks, hook
 
 Full guide: invoke the repo-tooling-architect skill.
 
-## docs-architect v1.6.0
+## docs-architect v1.6.1
 
 Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the state, and moving a file is a state change.
 
@@ -105,7 +105,7 @@ Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the s
 Invoke the full skill when: setting up `docs/`, writing a plan/design/ADR/review, triaging a backlog, or reorganizing an existing docs folder.
 Full guide: invoke the docs-architect skill.
 
-## commit-author v1.13.0
+## commit-author v1.13.1
 
 Write Conventional Commits messages from a staged diff. Activates only when the user explicitly asks to commit or write the message.
 
@@ -132,7 +132,7 @@ Invoke the full skill when: the user wants a commit message or asks to commit, a
 
 Full guide: invoke the commit-author skill.
 
-## token-economy v1.2.0
+## token-economy v1.3.1
 
 Spend tokens where they buy accuracy. Cut what persists (context, cache, always-loaded instructions) before what is said.
 
@@ -165,7 +165,7 @@ Spend tokens where they buy accuracy. Cut what persists (context, cache, always-
 
 Full guide: invoke the token-economy skill.
 
-## adhd-mode v1.0.3
+## adhd-mode v1.0.4
 
 Reply shape for a reader with ADHD: act first, small steps, visible state.
 
@@ -189,7 +189,7 @@ Invoke the full skill when: the user says "adhd mode" or invokes /adhd-mode, or 
 
 Full guide: invoke the adhd-mode skill.
 
-## comment-hygiene v0.4.3
+## comment-hygiene v0.4.4
 
 Audit overlong comments and docstrings in Go, Python and TypeScript. Report first, edit after approval.
 
@@ -213,7 +213,7 @@ Invoke the full skill when: auditing comment length, trimming comment essays bef
 
 Full guide: invoke the comment-hygiene skill.
 
-## test-designer v1.9.0
+## test-designer v1.10.0
 
 Test suite design: logic tests separated from e2e tests, no time-based waiting, injectable clocks, readiness-gated e2e, redundancy pruning, flake triage.
 
@@ -261,22 +261,23 @@ Manage per-item Markdown backlogs in git (`docs/backlog/`), local stdio MCP, and
 Invoke the full skill when: creating/triaging/checking `docs/backlog` items with `rbg`, configuring `rbg mcp`, or running `rbg push`.
 Full guide: invoke the ralvabacklog skill.
 
-## security-reviewer v1.4.1
+## security-reviewer v1.5.0
 
 Cross-language code and configuration security review: injection, authz, secrets, insecure defaults, deserialization, CSRF/SSRF/IDOR, dependency vulns. Not a penetration test.
 
 ### Always-on rules
 - Two passes: tools (gitleaks, semgrep, gosec, bandit, osv-scanner, govulncheck, trivy, uv/pip-audit, pnpm/npm audit), then read the diff.
 - Parameterize SQL; list-form subprocess args. Guard path traversal/Zip Slip (`os.Root` in Go 1.24+, `Path.resolve().is_relative_to(base)` in Python).
-- Argon2id passwords; pin JWT alg; verify `aud`/`iss`. Constant-time compare for HMACs, API keys, bearer tokens (`subtle.ConstantTimeCompare` / `hmac.compare_digest`).
+- Argon2id passwords; pin JWT alg; verify `aud`/`iss`. OAuth2: PKCE (`S256`), session-bound `state`, exact `redirect_uri`. Constant-time compare for HMACs/API keys/bearer tokens (`subtle.ConstantTimeCompare` / `hmac.compare_digest`).
 - Derive tenant/customer id from auth context, never request body. Check authz per endpoint.
 - No secrets in code, committed env files, Docker layers, or logs; rotate any ever committed.
-- Strict parsing: `yaml.safe_load`, strict JSON decoding, XXE off.
+- Strict parsing: `yaml.safe_load`, strict JSON decoding, XXE off. Block JS prototype pollution (`__proto__`, `constructor`, `prototype`).
 - Check ownership on every lookup; return 404, not 403, for another caller's resource.
 - SSRF: HTTPS, allow-list, validate unmapped IP at connect time (block `0.0.0.0/8`, `10/8`, `100.64/10`, `127/8`, `169.254/16`, `172.16/12`, `192.168/16`, `::/128`, `::1`, `fc00::/7`, `fe80::/10`, `::ffff:0:0/96`), disable/re-validate redirects.
 - CSRF (cookie auth): Fetch Metadata (`Sec-Fetch-Site` + `Origin`, Go `http.CrossOriginProtection`) or session-bound tokens; `SameSite` is site-scoped.
 - `/login`: dual account + IP rate limits with backoff (no hard lockout); generic "Invalid credentials".
-- Rate-limit per caller, not IP. Cap inbound bodies (`MaxBytesHandler`) and outbound reads (`io.LimitReader`).
+- Rate-limit per caller, not IP. Cap inbound bodies (`MaxBytesHandler`), outbound reads (`io.LimitReader`), and GraphQL depth/complexity.
+- Supply chain: SHA-pin 3rd-party GH Actions, verify SLSA/Sigstore provenance. AI/LLM: isolate untrusted data from instructions, validate tool args, gate destructive tools.
 - Verify `ReadHeaderTimeout`, explicit trusted proxies, WebSocket `OriginPatterns`, gRPC TLS (`RequireTransportSecurity() == true`), local HTTP `Host` allow-lists (>=32-char bearer tokens), failing fast on conflicting key config (drain retired keys on rotation), and `crypto/rand`.
 - Report findings as Critical/High/Medium/Low/Info with file:line, evidence, fix, and one-sentence summary.
 
@@ -292,26 +293,24 @@ Invoke the full skill when: the user asks for a security review or audit, before
 
 Full guide: invoke the security-reviewer skill.
 
-## android-architect v1.7.0
+## android-architect v1.9.1
 
-Native Android + Jetpack Compose (AGP 9, Kotlin 2.5, compileSdk 36, minSdk 24).
+Native Android + Jetpack Compose (AGP 9, Kotlin 2.5, compileSdk/targetSdk 36, minSdk 24).
 
 ### Always-on rules
-- AGP 9 built-in Kotlin: omit `kotlin-android`; configure `KotlinAndroidProjectExtension` in `build-logic`. Pair Compose BOM/SDK/AGP (`2026.04.01` -> SDK 36 / AGP 9.0.1); enable `desugar_jdk_libs` when `minSdk < 26` uses `java.time`.
+- AGP 9 built-in Kotlin: omit `kotlin-android`; configure `KotlinAndroidProjectExtension` in `build-logic`. Pair Compose BOM `2026.04.01` with SDK 36/AGP 9.0.1; enable `desugar_jdk_libs` when `minSdk < 26` uses `java.time`.
 - Pure JVM `:core:{model,network,data}` (no `android.*`/`Context`); features never import `:core:{network,database}`.
-- KMP-ready day one: Ktor (OkHttp), `kotlinx.serialization`, Koin/manual DI, KMP Room/SQLDelight, `kotlinx-datetime`, `Long`/KMP decimal, DataStore, AndroidX `ViewModel`; isolate Keystore/BiometricPrompt/Glance/WorkManager/SQLCipher behind edge interfaces.
-- Adaptive shell by window size class (`<600dp` bar, `600-839dp` rail, `840dp+` drawer + list-detail); `HorizontalPager` for inner tabs only; swipe rows one-open + haptics + TalkBack actions; edge-to-edge + `heightIn(min = ...)`; debug `shortcuts.xml` override.
-- `targetSdk 36`: predictive back on by default (`BackHandler`/`PredictiveBackHandler`/`OnBackPressedDispatcher`, not `onBackPressed()`); `screenOrientation`/`resizeableActivity="false"` ignored on `sw >= 600dp`.
-- Compose lifecycle: `collectAsStateWithLifecycle()` (`lifecycle-runtime-compose`), `rememberSaveable`/`SavedStateHandle` (IDs/primitives only), stable `key` + `contentType` on `Lazy*`, side effects in effect APIs, one-shot events via state or `Channel` + `repeatOnLifecycle(STARTED)`.
-- Secrets: Keystore AES-GCM (`RandomizedEncryptionRequired(true)`, fresh IV, catch invalidation/`AEADBadTagException` to fail closed) or DataStore + Tink; Room (`exportSchema = true`) + `sqlcipher-android` (zero original unwrapped `key`, never `copyOf()` given to factory; new factory on reopen). `allowBackup="false"` + `dataExtractionRules` (exclude cloud + D2D on API 31+) + `fullBackupContent` (API 24-30), `usesCleartextTraffic="false"`, `setRecentsScreenshotEnabled(false)` + `FLAG_SECURE`; clear session + DB on sign-out.
-- Offline caching: start with JSON snapshot table (`etag`, TTL + byte-cap prune, separate `outbox_ops`) + tested Room migrations; promote to normalized tables / `RemoteMediator` only for large datasets or offline SQL queries. Keep SQLCipher for sensitive/financial apps only.
-- Auth: OIDC + PKCE Custom Tabs + Credential Manager passkeys + `AuthStore` refresh (injectable engine, `isTerminalError`, lazy restore, `{refresh_token}` logout); tri-state offline outbox outcomes; `assetlinks.json`.
-- Notifications/widgets: `POST_NOTIFICATIONS` in lib + runtime check; mask Glance amounts; share `WidgetPalette`. Play Vitals v1; GlitchTip post-v1 (PII scrub + R8 maps).
-- A11y & snapshots: TalkBack roles/headings/`clearAndSetSemantics {}`; Roborazzi matrix (320/390 L+D/720/1160/200% scale) over catalog + core routes. M3 `Snackbar`: content overload in padded `Box` (avoid `.border` on `snackbarData`). Locale dates; tested money grouping.
-- Release: minify + shrinkResources + `.aab`; R8 keep `kotlinx.serialization` + `net.zetetic.**`.
+- KMP-ready: Ktor (OkHttp), `kotlinx.serialization`, Koin/manual DI, KMP Room/SQLDelight, `kotlinx-datetime`, `Long`/KMP decimal, DataStore, AndroidX `ViewModel`. Isolate Keystore/Glance/WorkManager/SQLCipher/CameraX behind edge interfaces.
+- Adaptive shell: `<600dp` bar, `600-839dp` rail, `840dp+` drawer + list-detail. `targetSdk 36`: predictive back on by default (`BackHandler`/`PredictiveBackHandler`), orientation/resize locks ignored on `sw >= 600dp`, omit deprecated `statusBarColor`/`navigationBarColor`.
+- Lifecycle: `collectAsStateWithLifecycle()`, `rememberSaveable`/`SavedStateHandle` (primitives/IDs only), stable `key` + `contentType` on `Lazy*`, one-shot events via state or `Channel` + `repeatOnLifecycle(STARTED)`.
+- Secrets & Room: Keystore AES-GCM (fresh IV, fail closed) or DataStore + Tink. `sqlcipher-android` `4.6.1+` via lazy suspending factory on `Dispatchers.IO` (`key.copyOf()`, zero caller `key`). `exportSchema = true`; never overwrite healthy cache on partial fetch; wrap JSON decode in `runCatching`.
+- Manifest 5-item audit: `allowBackup="false"`, `dataExtractionRules` (exclude cloud + D2D, API 31+), `fullBackupContent` (API 24-30), `enableOnBackInvokedCallback="true"`, `usesCleartextTraffic="false"`. Suppress recents (`setRecentsScreenshotEnabled(false)` + `FLAG_SECURE`); declare `ACCESS_NETWORK_STATE`; clear session + DB on sign-out.
+- Auth & deep links: OIDC + PKCE Custom Tabs, Credential Manager passkeys, verified App Links, `AuthStore` refresh. Validate `scheme`+`host`+`path` allowlist; call `setIntent(intent)` and clear `intent.data`.
+- Media/notifications/hardware: Coil 3 (`ktor3`); `POST_NOTIFICATIONS` in `:sync` + runtime check (no `@SuppressLint("MissingPermission")`); mask Glance amounts; close `ImageProxy` on every path and unbind before closing ML Kit.
+- Startup/a11y/snapshots: `core-splashscreen` + `profileinstaller`, Demo flavor, TalkBack roles/headings/`clearAndSetSemantics {}`, Roborazzi matrix (320/390 L+D/720/1160/200% scale). Release: minify + shrink + `.aab`; scoped R8 serializer/SQLCipher keeps only.
 
 ### Hard constraints
 - Never apply `org.jetbrains.kotlin.android` on AGP 9+, use `EncryptedSharedPreferences`/`android-database-sqlcipher`, embedded OAuth WebViews, or raw `Color(0x...)` in features.
-- Never ship Room v1 with `exportSchema = false`, omit `POST_NOTIFICATIONS` runtime checks, or leak `Context`/platform types into domain code.
+- Never ship Room with `exportSchema = false`, omit `POST_NOTIFICATIONS` runtime checks, blanket-keep `com.example.**`/`com.google.mlkit.**`, or leak `Context` into domain code.
 
 Full guide: invoke the android-architect skill.

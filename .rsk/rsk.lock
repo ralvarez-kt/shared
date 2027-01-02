@@ -2,79 +2,79 @@ version = 2
 
 [[skills]]
   name = "rsk-guide"
-  version = "0.7.0"
+  version = "0.8.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "kotlin-architect"
-  version = "1.4.0"
+  version = "1.5.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "android-architect"
-  version = "1.7.0"
+  version = "1.9.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "repo-tooling-architect"
-  version = "1.18.0"
+  version = "1.19.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "ci-cd-architect"
-  version = "1.5.0"
+  version = "1.5.2"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "test-designer"
-  version = "1.9.0"
+  version = "1.10.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "logic-cleaner"
-  version = "1.1.2"
+  version = "1.1.3"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "docs-architect"
-  version = "1.6.0"
+  version = "1.6.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "commit-author"
-  version = "1.13.0"
+  version = "1.13.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "token-economy"
-  version = "1.2.0"
+  version = "1.3.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "adhd-mode"
-  version = "1.0.3"
+  version = "1.0.4"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "comment-hygiene"
-  version = "0.4.3"
+  version = "0.4.4"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "guardrail-builder"
-  version = "1.1.0"
+  version = "1.1.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -96,7 +96,7 @@ version = 2
 
 [[skills]]
   name = "security-reviewer"
-  version = "1.4.1"
+  version = "1.5.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -106,8 +106,8 @@ version = 2
   source = "@ralvarezdev/skills"
   transport = "git"
   url = "git@github.com:ralvarezdev/skills.git"
-  commit = "df53591bf93f79157fad4eb5d9317ff7d7b18542"
-  tree = "c37aa871c5e17a44fc0efeb76b88ead6206f282e"
+  commit = "77621bce975f14d8c5334482cf46100233c331c2"
+  tree = "c1acf2fbeb469494bb8fa73a8bf4beeb1b6fce4b"
   path = "skills/languages/kotlin/kt-house-libs"
 
 [[skills]]
