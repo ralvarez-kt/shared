@@ -16,4 +16,10 @@ Move boundary checks into a shared Gradle convention plugin / task or one shared
 
 ## Progress (2027-01-01)
 - Added canonical [check-kmp-boundaries.sh](../../../scripts/check-kmp-boundaries.sh) (union of `insiders` and `ralvafi` rules, optional `--ban-material-icons` flag, accepts `[repo_android_root]`) and [config/android/.editorconfig](../../../config/android/.editorconfig).
-- Remaining: switch consumer repos (`ralvafi`, `ralvagym`, `repuestos-edge-insiders`) to invoke the shared script/config once released or via convention plugin.
+
+## Progress (2027-01-02)
+- Switched all three consumer repos to delegate `android/scripts/check-kmp-boundaries.sh` to the canonical shared script (with local fallback rules kept for CI checkouts without the sibling repo):
+  - `ralvafi` `90ded00d`
+  - `repuestos-edge-insiders` `d8585706` (`--ban-material-icons`)
+  - `ralvagym` `2a505c3`
+- Verified all three scripts pass cleanly. Remaining: optional CI/convention-plugin distribution of `check-kmp-boundaries.sh` and `config/android/.editorconfig`.
