@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-01
+
+### Fixed
+
+- Added `maven-publish` and GitHub Packages repository configuration to `:shared-ktor` so `dev.ralva:shared-ktor` publishes alongside `dev.ralva:shared` on tag releases.
+
 ## [0.7.0] - 2027-01-01
 
 ### Added

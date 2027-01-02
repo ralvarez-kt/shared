@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
+    `maven-publish`
 }
 
 group = "dev.ralva"
@@ -48,4 +49,34 @@ kotlin {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+}
+
+fun gradleOrEnv(
+    property: String,
+    env: String,
+): String? = providers.gradleProperty(property).orElse(providers.environmentVariable(env)).orNull
+
+publishing {
+    publications.withType<MavenPublication>().configureEach {
+        pom {
+            name.set("shared-ktor")
+            description.set("Optional Ktor ApiRunner adapter for Ralva Kotlin Multiplatform apps.")
+            url.set("https://github.com/ralvarez-kt/shared")
+            licenses {
+                license {
+                    name.set("MIT")
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/ralvarez-kt/shared")
+            credentials {
+                username = gradleOrEnv("gpr.user", "GITHUB_ACTOR")
+                password = gradleOrEnv("gpr.token", "GITHUB_TOKEN")
+            }
+        }
+    }
 }
