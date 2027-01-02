@@ -73,4 +73,34 @@ internal class OutboxSyncerTest {
             assertEquals(1, store.items.getValue("a").attempts)
             assertTrue(report.retryableFailure is AppError.Network)
         }
+
+    @Test
+    fun defaultBackoffMatchesApps() {
+        assertEquals(30L, OutboxSyncDefaults.INITIAL_BACKOFF_SECONDS)
+    }
+
+    @Test
+    fun toOutboxPushOutcomeClassifiesAllErrors() {
+        val permanent =
+            listOf(
+                AppError.Validation(mapOf("field" to "invalid")),
+                AppError.Conflict("stale"),
+                AppError.Forbidden,
+                AppError.NotFound("missing"),
+            )
+        permanent.forEach { error ->
+            assertEquals(OutboxPushOutcome.Rejected(error), error.toOutboxPushOutcome())
+        }
+
+        val retryable =
+            listOf(
+                AppError.Network(),
+                AppError.RateLimited(retryAfterSeconds = 10L),
+                AppError.Server(statusCode = HttpStatus.INTERNAL_SERVER_ERROR),
+                AppError.Unauthorized,
+            )
+        retryable.forEach { error ->
+            assertEquals(OutboxPushOutcome.Retry(error), error.toOutboxPushOutcome())
+        }
+    }
 }

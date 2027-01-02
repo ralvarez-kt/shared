@@ -27,6 +27,32 @@ public interface OutboxStore {
     public suspend fun clearAll()
 }
 
+/** Shared scheduling defaults for offline outbox workers. */
+public object OutboxSyncDefaults {
+    public const val INITIAL_BACKOFF_SECONDS: Long = 30L
+}
+
+/**
+ * Default [OutboxSyncer] classification for [AppError]: validation, conflict, forbidden, and
+ * not-found errors reject the row so it stops auto-retrying; network, rate-limit, server, and
+ * unauthorized errors retry the pass. Apps with richer semantics (e.g. HTTP 412 conflict holds or
+ * separate auth pauses) supply their own mapper.
+ */
+public fun AppError.toOutboxPushOutcome(): OutboxPushOutcome =
+    when (this) {
+        is AppError.Validation,
+        is AppError.Conflict,
+        AppError.Forbidden,
+        is AppError.NotFound,
+        -> OutboxPushOutcome.Rejected(this)
+
+        is AppError.Network,
+        is AppError.RateLimited,
+        is AppError.Server,
+        AppError.Unauthorized,
+        -> OutboxPushOutcome.Retry(this)
+    }
+
 /** Outcome of pushing one queued record. */
 public sealed interface OutboxPushOutcome {
     public data object Done : OutboxPushOutcome
