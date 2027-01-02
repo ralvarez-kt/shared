@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2027-01-01
+
+### Added
+
+- `EtagCachedEntry` and `EtagCacheStore` pure-KMP contracts in `CacheStore.kt` for conditional GET (`If-None-Match` / `304 Not Modified`) caching across `ralvafi` and `repuestos-edge-insiders` (`8djgbn`).
+
 ## [0.7.1] - 2027-01-01
 
 ### Fixed

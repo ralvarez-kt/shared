@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "dev.ralva"
-version = "0.7.1"
+version = "0.8.0"
 
 ktlint {
     version.set(libs.versions.ktlint.get())
