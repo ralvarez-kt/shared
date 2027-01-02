@@ -42,3 +42,36 @@ public data class CachedEntry(
         public const val DEFAULT_STALE_MS: Long = 60_000L
     }
 }
+
+/** Snapshot payload paired with its optional HTTP ETag validator. */
+public data class EtagCachedEntry(
+    public val payloadJson: String,
+    public val fetchedAtEpochMs: Long,
+    public val etag: String? = null,
+) {
+    /** Returns `true` when older than [maxAgeMs] relative to [nowEpochMs]. */
+    public fun isStale(
+        nowEpochMs: Long,
+        maxAgeMs: Long = CachedEntry.DEFAULT_STALE_MS,
+    ): Boolean = (nowEpochMs - fetchedAtEpochMs) > maxAgeMs
+}
+
+/** Optional [CacheStore] extension enabling conditional GET (`If-None-Match` / `304 Not Modified`). */
+public interface EtagCacheStore : CacheStore {
+    /** Reads a cached JSON snapshot and optional ETag validator, or `null` if absent. */
+    public suspend fun readEtagEntry(
+        profileId: String,
+        bucket: String,
+        key: String,
+    ): EtagCachedEntry?
+
+    /** Writes or replaces a cached JSON snapshot with [fetchedAtEpochMs] and optional [etag]. */
+    public suspend fun writeEtagEntry(
+        profileId: String,
+        bucket: String,
+        key: String,
+        payloadJson: String,
+        fetchedAtEpochMs: Long,
+        etag: String?,
+    )
+}
