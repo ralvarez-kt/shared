@@ -6,6 +6,13 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-01
+
+### Added
+
+- `DisplayHelpers`: locale-generic KMP display helpers (`displayCurrency`, `currencySymbol`, `formatAvatarInitials`, `humanizeLabel`, `countLabel`).
+- Canonical `scripts/check-kmp-boundaries.sh` (with optional `--ban-material-icons` flag) and `config/android/.editorconfig` for consumer repos.
+
 ## [0.6.0] - 2026-12-31
 
 ### Added
